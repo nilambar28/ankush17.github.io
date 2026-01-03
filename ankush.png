@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankush - Professional Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CSS (स्टाइलिंग) --- */
+        :root {
+            --primary-color: #2c3e50; /* गहरा नीला-ग्रे */
+            --secondary-color: #34495e;
+            --accent-color: #d4af37; /* प्रीमियम गोल्ड कलर */
+            --bg-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* --- कार्ड का डिज़ाइन --- */
+        .profile-card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2), 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden; /* ताकि स्कूल का बैनर कोने से बाहर न निकले */
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px); /* माउस ले जाने पर थोड़ा ऊपर उठेगा */
+        }
+
+        /* --- ऊपर का रंगीन हेडर --- */
+        .card-header {
+            height: 120px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+        }
+
+        /* --- प्रोफाइल फोटो --- */
+        .profile-img-container {
+            margin-top: -75px; /* फोटो को हेडर के ऊपर चढ़ाना */
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid var(--card-bg);
+            object-fit: cover; /* फोटो फटे नहीं, बॉक्स में फिट हो */
+            object-position: center top; /* चेहरे पर फोकस रखने के लिए */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- नाम और बायो --- */
+        .card-body {
+            padding: 25px;
+        }
+
+        .name {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .title {
+            font-size: 1rem;
+            color: var(--accent-color);
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .bio {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* --- सोशल मीडिया बटन्स --- */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #f0f2f5;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--accent-color);
+            color: white;
+            box-shadow: 0 5px 10px rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- नीचे स्कूल का प्रोफेशनल बैनर --- */
+        .school-footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .school-footer i {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .school-name {
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        <div class="card-header">
+            </div>
+        
+        <div class="profile-img-container">
+            <img src="ankush.png" alt="Ankush Profile Picture" class="profile-img">
+        </div>
+
+        <div class="card-body">
+            <h1 class="name">Ankush</h1>
+            <h2 class="title">Student</h2>
+            
+            <p class="bio">
+                Disciplined and focused student, passionate about learning and achieving goals.
+            </p>
+
+            <div class="social-links">
+                <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+
+        <div class="school-footer">
+            <i class="fas fa-university"></i> <span class="school-name">MSR Sainik School</span>
+        </div>
+    </div>
+
+</body>
+</html>
