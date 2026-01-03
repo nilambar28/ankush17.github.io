@@ -3,188 +3,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reyansh Raj | Official Profile</title>
+    <title>My Professional Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* --- General Settings --- */
+        /* --- CSS (स्टाइलिंग) --- */
+        :root {
+            --primary-color: #2c3e50; /* गहरा नीला-ग्रे */
+            --secondary-color: #34495e;
+            --accent-color: #d4af37; /* प्रीमियम गोल्ड कलर */
+            --bg-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --card-bg: #ffffff;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
 
         body {
-            background-color: #eef2f3;
+            background: var(--bg-gradient);
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
             padding: 20px;
         }
 
-        /* --- Main Card Container --- */
+        /* --- कार्ड का डिज़ाइन --- */
         .profile-card {
-            background: white;
+            background: var(--card-bg);
             width: 100%;
-            max-width: 500px;
+            max-width: 400px;
             border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2), 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden; /* ताकि स्कूल का बैनर कोने से बाहर न निकले */
             text-align: center;
-            border: 1px solid #ddd;
+            transition: transform 0.3s ease;
         }
 
-        /* --- Header Section (Blue Top) --- */
+        .profile-card:hover {
+            transform: translateY(-5px); /* माउस ले जाने पर थोड़ा ऊपर उठेगा */
+        }
+
+        /* --- ऊपर का रंगीन हेडर --- */
         .card-header {
-            background: linear-gradient(135deg, #007bff, #0056b3);
             height: 120px;
-            position: relative;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
         }
 
-        /* --- Profile Image (Circle) --- */
+        /* --- प्रोफाइल फोटो --- */
+        .profile-img-container {
+            margin-top: -75px; /* फोटो को हेडर के ऊपर चढ़ाना */
+        }
+
         .profile-img {
-            width: 120px;
-            height: 120px;
-            background-color: white;
+            width: 150px;
+            height: 150px;
             border-radius: 50%;
-            padding: 5px;
-            position: absolute;
-            bottom: -60px;
-            left: 50%;
-            transform: translateX(-50%);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            border: 5px solid var(--card-bg);
+            object-fit: cover; /* फोटो फटे नहीं */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
         }
 
-        .profile-img img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            background: #eee; /* Placeholder color */
-        }
-
-        /* --- Name & Title --- */
+        /* --- नाम और बायो --- */
         .card-body {
-            padding-top: 70px; /* Space for the image */
-            padding-bottom: 30px;
-            padding-left: 20px;
-            padding-right: 20px;
+            padding: 25px;
         }
 
         .name {
-            font-size: 24px;
-            font-weight: bold;
-            color: #333;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-color);
             margin-bottom: 5px;
         }
 
-        .class-badge {
-            background: #e1f5fe;
-            color: #0288d1;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: bold;
-            display: inline-block;
-            margin-bottom: 20px;
+        .title {
+            font-size: 1rem;
+            color: var(--accent-color);
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
         }
 
-        /* --- Details Table --- */
-        .info-table {
-            width: 100%;
-            text-align: left;
-            margin-top: 10px;
-            border-collapse: collapse;
+        .bio {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 25px;
         }
 
-        .info-table td {
-            padding: 10px;
-            border-bottom: 1px solid #f0f0f0;
-            font-size: 15px;
+        /* --- सोशल मीडिया बटन्स --- */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
         }
 
-        .info-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .label {
-            font-weight: bold;
-            color: #555;
-            width: 120px; /* Fixed width for labels */
-        }
-
-        .value {
-            color: #333;
-        }
-
-        /* --- Footer Button --- */
-        .card-footer {
-            background: #f9f9f9;
-            padding: 20px;
-        }
-
-        .btn-contact {
-            background: #25d366; /* WhatsApp Green */
-            color: white;
+        .social-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #f0f2f5;
+            color: var(--primary-color);
             text-decoration: none;
-            padding: 10px 25px;
-            border-radius: 5px;
-            font-weight: bold;
-            display: inline-block;
-            box-shadow: 0 4px 6px rgba(37, 211, 102, 0.3);
-            transition: 0.3s;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
         }
 
-        .btn-contact:hover {
-            background: #1da851;
-            transform: translateY(-2px);
+        .social-icon:hover {
+            background: var(--accent-color);
+            color: white;
+            box-shadow: 0 5px 10px rgba(212, 175, 55, 0.3);
         }
 
+        /* --- नीचे स्कूल का प्रोफेशनल बैनर --- */
+        .school-footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .school-footer i {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .school-name {
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
     </style>
 </head>
 <body>
 
     <div class="profile-card">
         <div class="card-header">
-            <div class="profile-img">
-                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Reyansh Raj">
             </div>
+        
+        <div class="profile-img-container">
+            <img src="https://via.placeholder.com/150" alt="Profile Picture" class="profile-img">
         </div>
 
         <div class="card-body">
-            <h1 class="name">Reyansh Raj</h1>
-            <span class="class-badge">Class 2 Student</span>
+            <h1 class="name">Ankush</h1>
+            <h2 class="title">Student & Aspiring Developer</h2>
+            
+            <p class="bio">
+                Passionate about technology, coding, and learning new things. Disciplined and focused towards my goals.
+            </p>
 
-            <table class="info-table">
-                <tr>
-                    <td class="label">Father's Name</td>
-                    <td class="value">Mr. Amit Kumar</td>
-                </tr>
-                <tr>
-                    <td class="label">Mother's Name</td>
-                    <td class="value">Mrs. Rani Devi</td>
-                </tr>
-                <tr>
-                    <td class="label">Village (Gram)</td>
-                    <td class="value">Gadhbanni</td>
-                </tr>
-                <tr>
-                    <td class="label">Post Office</td>
-                    <td class="value">Hathvan</td>
-                </tr>
-                <tr>
-                    <td class="label">Police Station</td>
-                    <td class="value">Alouli</td>
-                </tr>
-                <tr>
-                    <td class="label">District</td>
-                    <td class="value">Khagaria</td>
-                </tr>
-            </table>
+            <div class="social-links">
+                <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+            </div>
         </div>
 
-        <div class="card-footer">
-            <a href="#" class="btn-contact">Contact Student</a>
+        <div class="school-footer">
+            <i class="fas fa-university"></i> <span class="school-name">MSR Sainik School</span>
         </div>
     </div>
 
